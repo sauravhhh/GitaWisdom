@@ -7,48 +7,61 @@
 <meta name="description" content="Read all 701 verses of the Bhagavad Gita in Sanskrit with English translation. Browse by feeling: Sad, Positive, Friend, Anger, Fear, Motivation, Peace, Love and more.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;background:#fff;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
-header{max-width:760px;margin:0 auto;padding:44px 24px 8px;text-align:left}
-header img{width:56px;height:56px;border-radius:16px;object-fit:cover}
-header h1{font-size:40px;letter-spacing:-.03em;margin:16px 0 6px}
-header p{color:#777;font-size:16px}
-.bar,.cats,.wrap{max-width:760px;margin:0 auto;padding:20px 24px 0}
-.bar{display:flex;flex-wrap:wrap;gap:10px}
-.bar select,.bar input{font:inherit;font-size:15px;padding:12px 14px;border:1px solid #eee;border-radius:999px;background:#fff;color:#111;min-height:48px}
+:root{--cream:#fdf6e9;--paper:#fffdf7;--saffron:#e07b1f;--saffron2:#f4a940;--navy:#16264c;--ink:#2b2118;--muted:#8a7663;--line:#eeddc3}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#fdeed3 0,#fdf6e9 340px,#fdf6e9 100%);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(600px 300px at 50% -60px,rgba(244,169,64,.55),transparent 70%),linear-gradient(160deg,#1d3266,#101d3d 70%);color:#fdf3df;text-align:center;padding:52px 24px 64px;border-bottom:4px solid var(--saffron)}
+.hero img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--saffron2);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.hero .om{font-family:Georgia,serif;color:var(--saffron2);letter-spacing:.35em;font-size:13px;margin-top:18px;text-transform:uppercase}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,9vw,56px);font-weight:600;letter-spacing:.01em;margin:8px 0 10px}
+.hero p{color:#e8d9bd;font-size:16px}
+.hero .orn{color:var(--saffron2);font-size:20px;margin-top:20px;letter-spacing:.6em}
+.bar,.cats,.wrap{max-width:800px;margin:0 auto;padding:22px 20px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:-30px}
+.bar select,.bar input{font:inherit;font-size:15px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);min-height:50px;box-shadow:0 4px 16px rgba(120,72,20,.08)}
 .bar select{flex:1;min-width:200px}.bar input{width:110px}
-.bar button{font:inherit;font-size:15px;font-weight:600;padding:12px 20px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;cursor:pointer;min-height:48px}
-#randomBtn{background:#fff;color:#111}
-.cats h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border:1px solid #eee;border-radius:999px;background:#fff;color:#111;cursor:pointer}
-.chip.active{background:#111;color:#fff;border-color:#111}.chip span{opacity:.55;font-weight:400}
-.wrap{padding-bottom:20px}
-h2{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}.sub{color:#777;margin-bottom:20px}
-.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.ch{background:#fff;border:1px solid #eee;border-radius:18px;padding:18px;cursor:pointer;text-align:left;font:inherit}
-.ch:hover{border-color:#111}.ch b{display:block;font-size:15px}.ch span{color:#777;font-size:13px}
+.bar button{font:inherit;font-size:15px;font-weight:700;padding:13px 20px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--saffron2),var(--saffron));color:#fff;cursor:pointer;min-height:50px;box-shadow:0 6px 18px rgba(224,123,31,.35)}
+#randomBtn{background:var(--navy);box-shadow:0 6px 18px rgba(22,38,76,.3)}
+.cats h3{font-family:Georgia,serif;font-size:20px;color:var(--navy);margin-bottom:4px}
+.cats p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:10px 17px;border:1.5px solid #eac894;border-radius:999px;background:var(--paper);color:#9a5a12;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--saffron);transform:translateY(-1px)}
+.chip.active{background:linear-gradient(135deg,var(--saffron2),var(--saffron));color:#fff;border-color:var(--saffron);box-shadow:0 6px 16px rgba(224,123,31,.35)}
+.chip span{opacity:.65;font-weight:400;font-size:12px}
+.wrap{padding-bottom:24px}
+h2{font-family:Georgia,serif;font-size:30px;color:var(--navy);margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:20px}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ch{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--saffron2);border-radius:16px;padding:20px;cursor:pointer;text-align:left;font:inherit;box-shadow:0 4px 14px rgba(120,72,20,.06);transition:.15s}
+.ch:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(120,72,20,.13)}
+.ch b{display:block;font-family:Georgia,serif;font-size:16.5px;color:var(--navy);margin-bottom:4px}
+.ch span{color:var(--muted);font-size:13px}
 .nav{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.nav button{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border:1px solid #eee;border-radius:999px;background:#fff;cursor:pointer}
+.nav button{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border:1.5px solid #eac894;border-radius:999px;background:var(--paper);color:#9a5a12;cursor:pointer}
 .nav button:disabled{opacity:.4}
-.verse{border:1px solid #eee;border-radius:20px;padding:24px;margin-bottom:14px;background:#fff}
-.verse.hl{border-color:#111;background:#fafafa}
-.verse .num{color:#999;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-.verse .sanskrit{font-family:Georgia,serif;font-size:21px;line-height:1.9}
-.verse .translit{font-style:italic;color:#777;margin-top:10px;font-size:14px}
-.verse .english{margin-top:14px;font-size:16px;color:#333}
-.verse .actions{display:flex;gap:8px;margin-top:18px}.verse .actions button{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:1px solid #eee;border-radius:999px;background:#fff;cursor:pointer}.verse .actions button:hover{border-color:#111}
-.loading{text-align:center;color:#777;padding:60px 0}
-footer{max-width:760px;margin:0 auto;text-align:left;color:#999;font-size:13px;padding:24px 24px 48px}
-footer a{color:#111}
-@media(max-width:520px){header h1{font-size:34px}.verse .sanskrit{font-size:19px}}
+.verse{border:1px solid var(--line);border-left:5px solid var(--saffron);border-radius:18px;padding:26px;margin-bottom:16px;background:var(--paper);box-shadow:0 6px 20px rgba(120,72,20,.07)}
+.verse.hl{border-color:var(--saffron);background:#fff7e8;box-shadow:0 10px 28px rgba(224,123,31,.22)}
+.verse .num{color:var(--saffron);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.verse .sanskrit{font-family:Georgia,serif;font-size:22px;line-height:1.95;color:var(--navy)}
+.verse .translit{font-style:italic;color:var(--muted);margin-top:12px;font-size:14.5px}
+.verse .english{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:16.5px;color:#463729}
+.verse .actions{display:flex;gap:9px;margin-top:20px}
+.verse .actions button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 20px;border:1.5px solid #eac894;border-radius:999px;background:#fff7e8;color:#9a5a12;cursor:pointer}
+.verse .actions button:hover{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.loading{text-align:center;color:var(--muted);padding:60px 0;font-family:Georgia,serif;font-size:18px}
+footer{max-width:800px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px;padding:28px 20px 52px;border-top:1px solid var(--line)}
+footer a{color:var(--saffron);font-weight:600;text-decoration:none}
+@media(max-width:520px){.verse{padding:20px}.verse .sanskrit{font-size:19px}.bar input{flex:1}}
 </style>
 </head>
 <body>
 
-<header>
+<header class="hero">
   <img src="logo.png" alt="GitaWisdom">
+  <div class="om">GitaWisdom</div>
   <h1>Bhagavad Gita</h1>
   <p>All 701 verses · Sanskrit with English translation</p>
+  <div class="orn">✦ ✦ ✦</div>
 </header>
 
 <div class="bar">
@@ -59,7 +72,7 @@ footer a{color:#111}
 </div>
 
 <div class="cats">
-  <h3>Browse by feeling</h3>
+  <h3>Browse by feeling</h3><p>Find verses for how you feel today.</p>
   <div class="chips" id="chips"></div>
 </div>
 
