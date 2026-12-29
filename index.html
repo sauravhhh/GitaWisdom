@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bhagavad Gita — Read all 701 verses</title>
-<meta name="description" content="Read all 701 verses of the Bhagavad Gita in Sanskrit with English translation.">
+<meta name="description" content="Read all 701 verses of the Bhagavad Gita in Sanskrit with English translation. Browse by feeling: Sad, Positive, Friend, Anger, Fear, Motivation, Peace, Love and more.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #fffdf6; color: #1c2b45; line-height: 1.6; }
@@ -39,6 +39,14 @@
   .loading { text-align: center; color: #5a6b87; padding: 60px 0; font-size: 17px; }
   footer { text-align: center; color: #5a6b87; font-size: 14px; padding: 24px 20px 40px; }
   footer a { color: #0f2340; }
+
+  .cats { max-width: 760px; margin: 0 auto; padding: 16px 20px 0; }
+  .cats h3 { color: #0f2340; font-size: 17px; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid #d8c690; border-radius: 999px; background: #fff; color: #0f2340; cursor: pointer; }
+  .chip:hover { border-color: #c9a227; background: #fdf6df; }
+  .chip.active { background: #0f2340; border-color: #0f2340; color: #ffd97a; font-weight: bold; }
+  .chip span { opacity: 0.65; font-size: 13px; }
   @media (max-width: 520px) { header h1 { font-size: 25px; } .verse .sanskrit { font-size: 18px; } }
 </style>
 </head>
@@ -56,6 +64,11 @@
   <input id="gotoInput" placeholder="e.g. 2.47" aria-label="Go to verse">
   <button id="gotoBtn">Go to verse</button>
   <button id="randomBtn">Random verse</button>
+</div>
+
+<div class="cats">
+  <h3>Browse by feeling</h3>
+  <div class="chips" id="chips"></div>
 </div>
 
 <div class="wrap" id="app">
@@ -101,6 +114,60 @@ function chapterCount(n) {
   for (var i = 0; i < VERSES.length; i++) if (VERSES[i].chapter === n) c++;
   return c;
 }
+
+var CATEGORIES = [
+  { name: 'Sad', blurb: 'Verses for sorrow, grief and hard days.', re: /sorrow|grief|suffer|distress|lament|tears|misery|deject|despair|mourn|anguish|pain/i },
+  { name: 'Positive', blurb: 'Verses of happiness, joy and hope.', re: /happiness|happy|joy|bliss|delight|glad|cheerful|pleasant|welfare|auspicious/i },
+  { name: 'Friend', blurb: 'Verses on friendship and companions.', re: /friend|friendship|companion/i },
+  { name: 'Anger', blurb: 'Verses on anger and controlling wrath.', re: /anger|wrath|angry|rage/i },
+  { name: 'Fear', blurb: 'Verses for fear and finding courage.', re: /fear|afraid|terror|frighten|dread/i },
+  { name: 'Motivation', blurb: 'Verses to rise, strive and keep going.', re: /strive|effort|arise|stand up|courage|determination|endeav|persever|do not yield/i },
+  { name: 'Peace', blurb: 'Verses of peace, calm and stillness.', re: /peace|tranquil|calm|serenity|quiet|undisturbed/i },
+  { name: 'Love', blurb: 'Verses of love and devotion.', re: /\blove|devotion|devotee|affection|worship|dear to me/i },
+  { name: 'Success', blurb: 'Verses on victory, attainment and glory.', re: /success|victory|attain|prosperity|conquer|glory|achievement/i },
+  { name: 'Confusion', blurb: 'Verses for doubt, confusion and clarity.', re: /confus|doubt|perplex|bewilder|delusion|uncertain/i },
+  { name: 'Karma', blurb: 'Verses on action, duty and its fruits.', re: /\bkarma\b|action|deed|\bwork\b|fruit/i },
+  { name: 'Death', blurb: 'Verses on death and the eternal soul.', re: /death|\bdie|dead|killed|slain|perish/i },
+  { name: 'Mind Control', blurb: 'Verses on mastering mind and senses.', re: /\bmind\b|senses|restrain|discipline|steady|control/i }
+];
+var activeCat = '';
+function catVerses(cat) {
+  return VERSES.filter(function (v) {
+    return cat.re.test((v.english || '') + ' ' + (v.english_alt || ''));
+  });
+}
+function renderChips() {
+  var box = document.getElementById('chips');
+  var html = '';
+  CATEGORIES.forEach(function (cat) {
+    html += '<button class="chip' + (activeCat === cat.name ? ' active' : '') + '" data-cat="' + esc(cat.name) + '">' +
+      esc(cat.name) + ' <span>' + catVerses(cat).length + '</span></button>';
+  });
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.chip');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () { showCategory(this.getAttribute('data-cat')); });
+  }
+}
+function showCategory(name) {
+  var cat = null;
+  CATEGORIES.forEach(function (c) { if (c.name === name) cat = c; });
+  if (!cat) return;
+  if (activeCat === name) { activeCat = ''; renderChips(); showChapters(); return; }
+  activeCat = name;
+  renderChips();
+  select.value = '';
+  var list = catVerses(cat);
+  var html = '<div class="nav"><button id="backBtn">&larr; All chapters</button></div>' +
+    '<h2>' + esc(cat.name) + '</h2><p class="sub">' + esc(cat.blurb) + ' ' + list.length + ' verses.</p>';
+  for (var j = 0; j < list.length; j++) html += verseHtml(list[j]);
+  app.innerHTML = html;
+  document.getElementById('backBtn').addEventListener('click', function () {
+    activeCat = ''; renderChips(); showChapters();
+  });
+  window.scrollTo(0, 0);
+}
+
 function showChapters() {
   select.value = '';
   var html = '<h2>The 18 chapters</h2><p class="sub">Tap a chapter to read its verses.</p><div class="chapters">';
@@ -116,6 +183,7 @@ function showChapters() {
   window.scrollTo(0, 0);
 }
 function showChapter(n, highlight) {
+  if (activeCat) { activeCat = ''; renderChips(); }
   select.value = String(n);
   var list = [];
   for (var i = 0; i < VERSES.length; i++) if (VERSES[i].chapter === n) list.push(VERSES[i]);
@@ -174,6 +242,7 @@ fetch('data/verses.json')
       opts += '<option value="' + n + '">Chapter ' + n + ' · ' + esc(CHAPTERS[n - 1]) + ' (' + chapterCount(n) + ' verses)</option>';
     }
     select.innerHTML = opts;
+    renderChips();
     showChapters();
   })
   .catch(function () {
