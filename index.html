@@ -36,6 +36,7 @@ h2{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}.sub{color:#777;margin
 .verse .sanskrit{font-family:Georgia,serif;font-size:21px;line-height:1.9}
 .verse .translit{font-style:italic;color:#777;margin-top:10px;font-size:14px}
 .verse .english{margin-top:14px;font-size:16px;color:#333}
+.verse .actions{display:flex;gap:8px;margin-top:18px}.verse .actions button{font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:1px solid #eee;border-radius:999px;background:#fff;cursor:pointer}.verse .actions button:hover{border-color:#111}
 .loading{text-align:center;color:#777;padding:60px 0}
 footer{max-width:760px;margin:0 auto;text-align:left;color:#999;font-size:13px;padding:24px 24px 48px}
 footer a{color:#111}
@@ -98,6 +99,7 @@ function verseHtml(v) {
     '<div class="sanskrit">' + esc(v.sanskrit).replace(/\n/g, '<br>') + '</div>' +
     '<div class="translit">' + esc(v.transliteration).replace(/\n/g, '<br>') + '</div>' +
     '<div class="english">' + esc(cleanEnglish(v.english || v.english_alt)) + '</div>' +
+    '<div class="actions"><button data-copy="' + v.chapter + '.' + v.verse + '">Copy</button><button data-share="' + v.chapter + '.' + v.verse + '">Share</button></div>' +
     '</div>';
 }
 function chapterCount(n) {
@@ -223,6 +225,15 @@ document.getElementById('gotoInput').addEventListener('keydown', function (e) {
   if (e.key === 'Enter') goToVerse(this.value);
 });
 document.getElementById('randomBtn').addEventListener('click', randomVerse);
+
+
+function verseText(ref){var p=ref.split('.');for(var i=0;i<VERSES.length;i++){var v=VERSES[i];if(v.chapter==p[0]&&v.verse==p[1])return 'Bhagavad Gita '+ref+'\n\n'+v.sanskrit+'\n\n'+cleanEnglish(v.english||v.english_alt)+'\n\nhttps://gitawisdom.vercel.app/';}return '';}
+document.addEventListener('click',function(e){
+ var c=e.target.getAttribute&&e.target.getAttribute('data-copy');
+ var s=e.target.getAttribute&&e.target.getAttribute('data-share');
+ if(c){var txt=verseText(c);if(navigator.clipboard)navigator.clipboard.writeText(txt);e.target.textContent='Copied';setTimeout(function(){e.target.textContent='Copy';},1500);}
+ if(s){var txt2=verseText(s);if(navigator.share)navigator.share({title:'Bhagavad Gita '+s,text:txt2});else if(navigator.clipboard){navigator.clipboard.writeText(txt2);e.target.textContent='Copied';setTimeout(function(){e.target.textContent='Share';},1500);}}
+});
 
 fetch('data/verses.json')
   .then(function (r) { return r.json(); })
