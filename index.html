@@ -6,57 +6,48 @@
 <title>Bhagavad Gita — Read all 701 verses</title>
 <meta name="description" content="Read all 701 verses of the Bhagavad Gita in Sanskrit with English translation. Browse by feeling: Sad, Positive, Friend, Anger, Fear, Motivation, Peace, Love and more.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background: #fffdf6; color: #1c2b45; line-height: 1.6; }
-  header { background: #0f2340; color: #fffdf6; text-align: center; padding: 36px 20px 28px; }
-  header img { width: 84px; height: 84px; border-radius: 50%; border: 3px solid #c9a227; background: #fff; object-fit: cover; }
-  header h1 { font-size: 30px; margin: 12px 0 4px; }
-  header p { opacity: 0.9; font-size: 16px; }
-  header .tg { display: inline-block; margin-top: 16px; color: #ffd97a; border: 1px solid #c9a227; border-radius: 999px; padding: 7px 20px; text-decoration: none; font-size: 15px; }
-  .bar { max-width: 760px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .bar select, .bar input { font-family: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid #d8c690; border-radius: 8px; background: #fff; color: #1c2b45; }
-  .bar select { flex: 1; min-width: 200px; }
-  .bar input { width: 120px; }
-  .bar button { font-family: inherit; font-size: 16px; padding: 9px 18px; border: none; border-radius: 8px; background: #c9a227; color: #0f2340; font-weight: bold; cursor: pointer; }
-  .bar button:hover { background: #d9b23a; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 20px 20px; }
-  h2 { color: #0f2340; font-size: 24px; margin-bottom: 6px; }
-  .sub { color: #5a6b87; margin-bottom: 18px; }
-  .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-  .ch { background: #fff; border: 1px solid #e8d9a8; border-radius: 10px; padding: 14px; cursor: pointer; text-align: left; font-family: inherit; }
-  .ch:hover { border-color: #c9a227; background: #fdf6df; }
-  .ch b { color: #0f2340; display: block; font-size: 15px; }
-  .ch span { color: #5a6b87; font-size: 13px; }
-  .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .nav button { font-family: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid #c9a227; border-radius: 8px; background: #fff; color: #0f2340; cursor: pointer; }
-  .nav button:disabled { opacity: 0.4; cursor: default; }
-  .verse { background: #fff; border: 1px solid #e8d9a8; border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
-  .verse.hl { border: 2px solid #c9a227; background: #fdf6df; }
-  .verse .num { color: #8a6d1a; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
-  .verse .sanskrit { font-size: 20px; line-height: 1.9; color: #0f2340; }
-  .verse .translit { font-style: italic; color: #5a6b87; margin-top: 10px; font-size: 15px; }
-  .verse .english { margin-top: 12px; font-size: 16px; }
-  .loading { text-align: center; color: #5a6b87; padding: 60px 0; font-size: 17px; }
-  footer { text-align: center; color: #5a6b87; font-size: 14px; padding: 24px 20px 40px; }
-  footer a { color: #0f2340; }
-
-  .cats { max-width: 760px; margin: 0 auto; padding: 16px 20px 0; }
-  .cats h3 { color: #0f2340; font-size: 17px; margin-bottom: 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { font-family: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid #d8c690; border-radius: 999px; background: #fff; color: #0f2340; cursor: pointer; }
-  .chip:hover { border-color: #c9a227; background: #fdf6df; }
-  .chip.active { background: #0f2340; border-color: #0f2340; color: #ffd97a; font-weight: bold; }
-  .chip span { opacity: 0.65; font-size: 13px; }
-  @media (max-width: 520px) { header h1 { font-size: 25px; } .verse .sanskrit { font-size: 18px; } }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;background:#fff;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{max-width:760px;margin:0 auto;padding:44px 24px 8px;text-align:left}
+header img{width:56px;height:56px;border-radius:16px;object-fit:cover}
+header h1{font-size:40px;letter-spacing:-.03em;margin:16px 0 6px}
+header p{color:#777;font-size:16px}
+.bar,.cats,.wrap{max-width:760px;margin:0 auto;padding:20px 24px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px}
+.bar select,.bar input{font:inherit;font-size:15px;padding:12px 14px;border:1px solid #eee;border-radius:999px;background:#fff;color:#111;min-height:48px}
+.bar select{flex:1;min-width:200px}.bar input{width:110px}
+.bar button{font:inherit;font-size:15px;font-weight:600;padding:12px 20px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;cursor:pointer;min-height:48px}
+#randomBtn{background:#fff;color:#111}
+.cats h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border:1px solid #eee;border-radius:999px;background:#fff;color:#111;cursor:pointer}
+.chip.active{background:#111;color:#fff;border-color:#111}.chip span{opacity:.55;font-weight:400}
+.wrap{padding-bottom:20px}
+h2{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}.sub{color:#777;margin-bottom:20px}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ch{background:#fff;border:1px solid #eee;border-radius:18px;padding:18px;cursor:pointer;text-align:left;font:inherit}
+.ch:hover{border-color:#111}.ch b{display:block;font-size:15px}.ch span{color:#777;font-size:13px}
+.nav{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.nav button{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border:1px solid #eee;border-radius:999px;background:#fff;cursor:pointer}
+.nav button:disabled{opacity:.4}
+.verse{border:1px solid #eee;border-radius:20px;padding:24px;margin-bottom:14px;background:#fff}
+.verse.hl{border-color:#111;background:#fafafa}
+.verse .num{color:#999;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.verse .sanskrit{font-family:Georgia,serif;font-size:21px;line-height:1.9}
+.verse .translit{font-style:italic;color:#777;margin-top:10px;font-size:14px}
+.verse .english{margin-top:14px;font-size:16px;color:#333}
+.loading{text-align:center;color:#777;padding:60px 0}
+footer{max-width:760px;margin:0 auto;text-align:left;color:#999;font-size:13px;padding:24px 24px 48px}
+footer a{color:#111}
+@media(max-width:520px){header h1{font-size:34px}.verse .sanskrit{font-size:19px}}
 </style>
 </head>
 <body>
 
 <header>
-  <img src="logo.png" alt="Bhagwat Gita Quotes logo">
+  <img src="logo.png" alt="GitaWisdom">
   <h1>Bhagavad Gita</h1>
   <p>All 701 verses · Sanskrit with English translation</p>
-  <a class="tg" href="https://t.me/gitawisdom_bot">Get verses on Telegram · @gitawisdom_bot</a>
 </header>
 
 <div class="bar">
